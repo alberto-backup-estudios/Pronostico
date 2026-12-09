@@ -1,0 +1,7 @@
+[
+  {"id": "santiago", "nombre": "Santiago", "lat": -33.4489, "lon": -70.6693},
+  {"id": "valparaiso", "nombre": "Valparaíso", "lat": -33.0472, "lon": -71.6127},
+  {"id": "concepcion", "nombre": "Concepción", "lat": -36.8270, "lon": -73.0503},
+  {"id": "la-serena", "nombre": "La Serena", "lat": -29.9027, "lon": -71.2519},
+  {"id": "osorno", "nombre": "Osorno", "lat": -40.5740, "lon": -73.1336}
+]
