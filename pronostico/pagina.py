@@ -16,7 +16,9 @@ CSS = """
 }
 * { box-sizing:border-box; }
 body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--fondo); color:var(--texto); }
-header { padding:20px 24px 8px; }
+header { padding:20px 24px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.actualizar { text-decoration:none; color:var(--acento); border:1px solid var(--acento); border-radius:8px; padding:6px 14px; background:var(--tarjeta); font-size:.9rem; white-space:nowrap; }
+.actualizar:hover { background:var(--acento); color:var(--tarjeta); }
 h1 { margin:0; font-size:1.5rem; }
 .meta { color:var(--tenue); font-size:.9rem; margin-top:4px; }
 .prueba { background:var(--aviso); padding:10px 24px; font-weight:600; }
@@ -103,8 +105,12 @@ def generar(pronosticos: list[PronosticoCombinado], fuentes: list[str], atribuci
 <body>
 {aviso}
 <header>
-  <h1>Pronóstico combinado</h1>
-  <div class="meta">Actualizado {ahora:%d-%m-%Y %H:%M} (hora de Chile) · Fuentes: {escape(", ".join(fuentes))}</div>
+  <div>
+    <h1>Pronóstico combinado</h1>
+    <div class="meta">Actualizado {ahora:%d-%m-%Y %H:%M} (hora de Chile) · Fuentes: {escape(", ".join(fuentes))}</div>
+  </div>
+  <a class="actualizar" href="./" title="Carga la última versión publicada (se genera cada 3 horas)"
+     onclick="location.replace(location.pathname + '?t=' + Date.now() + location.hash); return false;">⟳ Actualizar</a>
 </header>
 <nav>{nav}</nav>
 {"".join(_seccion(p) for p in pronosticos)}
